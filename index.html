@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>MAVO SHOP | Your Digital Solution</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --gold:#d9ad55;
+  --light:#f4d995;
+  --bg:#090909;
+  --card:#151515;
+  --muted:#aaa;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:#fff;
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1100px;margin:auto}
+
+/* NAVBAR */
+nav{
+  position:sticky;top:0;z-index:99;
+  background:rgba(9,9,9,.9);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #302719;
+}
+.nav{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:19px 0;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:2px}
+.logo span{color:var(--gold)}
+.links{display:flex;gap:24px}
+.links a{font-size:12px;color:#bbb;transition:.3s}
+.links a:hover{color:var(--gold)}
+
+/* HERO */
+.hero{
+  min-height:570px;
+  display:flex;align-items:center;
+  background:
+    radial-gradient(ellipse at 80% 35%,#8e682329,transparent 48%),
+    linear-gradient(120deg,#090909,#11100c);
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:300px;height:300px;
+  right:-100px;top:100px;
+  border:1px solid #d9ad5526;
+  border-radius:50%;
+  box-shadow:0 0 80px #d9ad5510;
+}
+.hero-content{
+  position:relative;z-index:1;
+  padding:85px 0;
+  animation:rise 1s ease both;
+}
+.label{
+  display:inline-block;
+  border:1px solid #84652f;
+  color:var(--light);
+  border-radius:30px;
+  padding:8px 15px;
+  font-size:10px;letter-spacing:2px;
+  margin-bottom:25px;
+}
+.hero h1{
+  font-size:clamp(42px,8vw,75px);
+  line-height:1.08;font-weight:800;
+  max-width:750px;
+}
+.gold{
+  background:linear-gradient(100deg,#a9782b,#f6df9e,#c18d36);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero p{
+  color:#aaa;max-width:510px;
+  font-size:14px;line-height:1.9;
+  margin:22px 0 30px;
+}
+.btn{
+  display:inline-block;
+  padding:14px 22px;border-radius:7px;
+  font-size:12px;font-weight:700;
+  transition:.3s;
+}
+.btn-gold{
+  background:linear-gradient(110deg,#a9782b,#f0d58c);
+  color:#17120a;
+  box-shadow:0 5px 25px #d9ad5524;
+}
+.btn-gold:hover{
+  transform:translateY(-4px);
+  box-shadow:0 9px 30px #d9ad5544;
+}
+.btn-outline{border:1px solid #69532f;color:var(--light)}
+.btn-outline:hover{background:#d9ad5515}
+
+/* INTRO */
+.intro{padding:65px 0 25px;text-align:center}
+.intro h2{font-size:28px}
+.intro p{color:var(--muted);font-size:13px;margin-top:12px}
+.line{
+  width:55px;height:2px;
+  background:var(--gold);
+  margin:18px auto;
+}
+
+/* SERVICES */
+.services{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:17px;padding:25px 0 70px;
+}
+.service{
+  background:linear-gradient(145deg,#191919,#101010);
+  border:1px solid #302719;
+  padding:25px;border-radius:12px;
+  transition:.35s;
+}
+.service:hover{
+  transform:translateY(-7px);
+  border-color:var(--gold);
+}
+.icon{font-size:25px;color:var(--gold);margin-bottom:15px}
+.service h3{font-size:15px;margin-bottom:9px}
+.service p{font-size:12px;color:#999;line-height:1.8}
+
+/* PRICING */
+.pricing{
+  background:#0e0e0e;
+  border-top:1px solid #302719;
+  border-bottom:1px solid #302719;
+  padding:75px 0;
+}
+.heading{text-align:center;margin-bottom:40px}
+.heading small{color:var(--gold);letter-spacing:3px;font-size:10px}
+.heading h2{font-size:31px;margin:10px 0}
+.heading p{color:#999;font-size:12px}
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.package{
+  background:linear-gradient(145deg,#1a1a1a,#101010);
+  border:1px solid #393024;
+  border-radius:13px;padding:25px;
+  transition:.35s;
+  animation:rise .8s ease both;
+}
+.package:hover{
+  transform:translateY(-7px);
+  border-color:var(--gold);
+  box-shadow:0 12px 35px #d9ad5510;
+}
+.package.popular{
+  border-color:var(--gold);
+  background:linear-gradient(145deg,#292113,#15120d);
+}
+.popular-tag{
+  display:inline-block;
+  font-size:9px;letter-spacing:1px;
+  color:#17120a;background:var(--gold);
+  padding:5px 9px;border-radius:20px;
+  margin-bottom:12px;
+}
+.package h3{font-size:17px;letter-spacing:1px}
+.price{
+  color:var(--light);font-size:29px;
+  font-weight:800;margin:12px 0 5px;
+}
+.package .desc{font-size:11px;color:#999}
+.package ul{list-style:none;margin:20px 0}
+.package li{
+  padding:9px 0;font-size:12px;
+  color:#c5c5c5;border-bottom:1px solid #292929;
+}
+.package li:before{content:"✓  ";color:var(--gold)}
+.package .btn{display:block;text-align:center}
+
+/* CONTACT */
+.contact{padding:75px 0}
+.contact-box{
+  text-align:center;
+  padding:50px 20px;
+  border:1px solid #71582f;
+  border-radius:15px;
+  background:radial-gradient(ellipse at top,#8c682522,transparent 70%),#13110d;
+}
+.contact-box h2{font-size:28px}
+.contact-box p{color:#aaa;font-size:13px;margin:12px 0 25px}
+
+/* FOOTER */
+footer{
+  border-top:1px solid #302719;
+  padding:25px 0;text-align:center;
+  color:#777;font-size:11px;
+}
+footer b{color:var(--gold)}
+
+/* ANIMATION */
+@keyframes rise{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes glow{
+  0%,100%{opacity:.65}
+  50%{opacity:1}
+}
+.label{animation:glow 3s infinite}
+
+@media(max-width:700px){
+  .links{gap:12px}
+  .links a{font-size:10px}
+  .hero{min-height:500px}
+  .services,.grid{grid-template-columns:1fr}
+  .hero h1{font-size:43px}
+  .heading h2{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav">
+    <div class="logo">MAVO<span>.</span></div>
+    <div class="links">
+      <a href="#home">Home</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#harga">Paket</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="container hero-content">
+    <div class="label">✦ YOUR DIGITAL SOLUTION</div>
+    <h1>Make Your<br><span class="gold">Digital Vision.</span></h1>
+    <p>
+      Wujudkan ide digital kamu bersama MAVO SHOP.
+      Kami menyediakan jasa pembuatan website
+      dengan desain elegan, modern, dan responsif.
+    </p>
+    <a href="#harga" class="btn btn-gold">LIHAT PAKET →</a>
+    <a href="#layanan" class="btn btn-outline">PELAJARI</a>
+  </div>
+</header>
+
+<section id="layanan">
+  <div class="container">
+    <div class="intro">
+      <h2>Kenapa <span class="gold">MAVO SHOP?</span></h2>
+      <div class="line"></div>
+      <p>Solusi website untuk kebutuhan digital kamu.</p>
+    </div>
+
+    <div class="services">
+      <div class="service">
+        <div class="icon">✦</div>
+        <h3>Modern Design</h3>
+        <p>Desain menarik dengan tampilan bersih dan profesional.</p>
+      </div>
+      <div class="service">
+        <div class="icon">◈</div>
+        <h3>Responsive</h3>
+        <p>Website menyesuaikan ukuran layar HP dan komputer.</p>
+      </div>
+      <div class="service">
+        <div class="icon">⌘</div>
+        <h3>Easy Contact</h3>
+        <p>Hubungi kami dengan mudah melalui WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="harga">
+  <div class="container">
+    <div class="heading">
+      <small>OUR PRICING</small>
+      <h2>Pilih Paket <span class="gold">Website</span></h2>
+      <p>Temukan paket yang sesuai dengan kebutuhan kamu.</p>
+      <div class="line"></div>
+    </div>
+
+    <div class="grid">
+
+      <div class="package">
+        <h3>MINI</h3>
+        <div class="price">Rp15.000</div>
+        <p class="desc">Untuk kebutuhan sederhana.</p>
+        <ul>
+          <li>1 halaman website</li>
+          <li>Desain sederhana</li>
+          <li>Profil singkat</li>
+          <li>Tombol WhatsApp</li>
+          <li>1x revisi</li>
+        </ul>
+        <a class="btn btn-outline" href="https://wa.me/628567161425?text=Halo%20MAVO%20SHOP%2C%20saya%20ingin%20memesan%20paket%20MINI%20Rp15.000">
+          PILIH PAKET
+        </a>
+      </div>
+
+      <div class="package popular">
+        <div class="popular-tag">POPULAR CHOICE</div>
+        <h3>BASIC</h3>
+        <div class="price">Rp25.000</div>
+        <p class="desc">Untuk tampilan lebih modern.</p>
+        <ul>
+          <li>1 halaman website</li>
+          <li>Desain modern</li>
+          <li>Animasi sederhana</li>
+          <li>Galeri foto</li>
+          <li>2x revisi</li>
+        </ul>
+        <a class="btn btn-gold" href="https://wa.me/628567161425?text=Halo%20MAVO%20SHOP%2C%20saya%20ingin%20memesan%20paket%20BASIC%20Rp25.000">
+          PILIH PAKET
+        </a>
+      </div>
+
+      <div class="package">
+        <h3>STANDARD</h3>
+        <div class="price">Rp40.000</div>
+        <p class="desc">Untuk website lebih lengkap.</p>
+        <ul>
+          <li>Maksimal 2 halaman</li>
+          <li>Desain premium</li>
+          <li>Galeri foto</li>
+          <li>Profil dan layanan</li>
+          <li>2x revisi</li>
+        </ul>
+        <a class="btn btn-outline" href="https://wa.me/628567161425?text=Halo%20MAVO%20SHOP%2C%20saya%20ingin%20memesan%20paket%20STANDARD%20Rp40.000">
+          PILIH PAKET
+        </a>
+      </div>
+
+      <div class="package">
+        <h3>BUSINESS</h3>
+        <div class="price">Rp65.000</div>
+        <p class="desc">Untuk kebutuhan bisnis.</p>
+        <ul>
+          <li>Maksimal 3 halaman</li>
+          <li>Desain profesional</li>
+          <li>Profil perusahaan</li>
+          <li>Galeri portofolio</li>
+          <li>3x revisi</li>
+        </ul>
+        <a class="btn btn-outline" href="https://wa.me/628567161425?text=Halo%20MAVO%20SHOP%2C%20saya%20ingin%20memesan%20paket%20BUSINESS%20Rp65.000">
+          PILIH PAKET
+        </a>
+      </div>
+
+      <div class="package">
+        <h3>PREMIUM</h3>
+        <div class="price">Rp100.000</div>
+        <p class="desc">Untuk website lebih eksklusif.</p>
+        <ul>
+          <li>Maksimal 5 halaman</li>
+          <li>Desain eksklusif</li>
+          <li>Katalog produk</li>
+          <li>Galeri produk</li>
+          <li>3x revisi</li>
+        </ul>
+        <a class="btn btn-outline" href="https://wa.me/628567161425?text=Halo%20MAVO%20SHOP%2C%20saya%20ingin%20memesan%20paket%20PREMIUM%20Rp100.000">
+          PILIH PAKET
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontak">
+  <div class="container">
+    <div class="contact-box">
+      <h2>Let's Create Something <span class="gold">Great.</span></h2>
+      <p>Punya ide website? Konsultasikan kebutuhan kamu bersama kami.</p>
+      <a class="btn btn-gold"
+         href="https://wa.me/628567161425?text=Halo%20MAVO%20SHOP%2C%20saya%20ingin%20konsultasi%20website">
+        HUBUNGI VIA WHATSAPP →
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <b>MAVO SHOP</b> — Your Digital Solution
+    <br><br>
+    © 2026 MAVO SHOP. All Rights Reserved.
+  </div>
+</footer>
+
+</body>
+</html>
